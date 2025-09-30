@@ -714,25 +714,29 @@ def main():
             - Translating content between English and Spanish
             - Getting clean text that you can copy and use
             
+            ---
+            
             ## 🚀 How to use the tool (Step by step)
             
             ### Step 1: Access the tool
-            1. **Enter your corporate email** in the field below
-               - Must end with `@micro1.ai` or `@expert.micro1.ai`
-               - Example: `your.name@micro1.ai`
-            2. You'll see a welcome message: **"Hello [your name], happy tasking!"**
+            1. **Enter with your corporate email** in the field that appears. (It is mandatory to do it this way)
+            2. **Press Enter** or click outside the field
+            3. You'll see a welcome message: **"Hello [your name], happy tasking!"**
             
             ### Step 2: Upload your video
             1. **Copy the video URL** you need to transcribe
+               - Right click on the video to translate
+               - Select the option "Open in a new tab"
+               - Copy the URL that appears in the tab that opened
                - The URL must start with: `https://featherstorageprod-dveschgjgvehgbh3.z01.azurefd.net/assets`
-               - If your URL is different, contact your supervisor
+               - If your URL is different, contact an HDM
             2. **Paste the URL** in the "Video URL" field
             
             ### Step 3: Choose translation language
             1. **Select the language** you want to translate to:
                - 🇺🇸 **English**
                - 🇪🇸 **Spanish**
-            2. The video language will be detected automatically
+            2. The video language will be detected automatically, you don't need to touch anything else in this part.
             
             ### Step 4: Process the video
             1. **Click "🚀 Process Video"**
@@ -740,7 +744,7 @@ def main():
                - Downloads the video
                - Transcribes the audio
                - Translates the text
-            3. This process can take **1-3 minutes** depending on the video
+            3. This process can take **1-2 minutes** depending on the video.
             
             ### Step 5: Get the results
             1. **You'll see two columns:**
@@ -749,57 +753,58 @@ def main():
             2. **To copy the text:**
                - Click "📋 Copy Original" for the original text
                - Click "📋 Copy Translation" for the translation
-            3. **Paste the text** wherever you need it (Word, email, etc.)
             
-            ## ✅ Tips for better results
+            ---
             
-            ### 🎤 Audio quality
-            - **Videos with clear audio** work better
-            - **Avoid videos with lots of background noise**
-            - **One person speaking** gives better results than multiple voices
+            ### 🌍 Languages that work best
+            - **English** (all variants)
+            - **Spanish**
+            - **French, German, Italian**
+            - **Japanese, Chinese, Korean**
+            - **And many other languages**
             
-            ### ⏱️ Recommended duration
-            - **Minimum**: 15 seconds of audio
-            - **Optimal**: Between 15 seconds and 2 minutes
-            - Very long videos may take longer to process
+            ---
             
             ## ❌ Common problems and solutions
             
             ### "Access Denied"
-            **Problem**: Your email is not authorized
-            **Solution**: 
-            - Verify that your email ends with `@micro1.ai` or `@expert.micro1.ai`
-            - Contact your supervisor if you need access
+            **Problem**: Your email is not authorized  
+            **Solution**: Contact your HDM if you need access
             
             ### "Incorrect URL"
-            **Problem**: The video URL is not valid
-            **Solution**:
-            - Make sure the URL starts with `https://featherstorageprod-dveschgjgvehgbh3.z01.azurefd.net/assets`
-            - Ask your supervisor for the correct URL
+            **Problem**: The video URL is not valid  
+            **Solution**: Make sure the URL starts with `https://featherstorageprod-dveschgjgvehgbh3.z01.azurefd.net/assets` and ask your HDM for the correct URL
             
             ### "Talk to maty :)"
-            **Problem**: Internal technical error
-            **Solution**:
-            - **Contact Matias** (mr00@expert.micro1.ai)
-            - Provide details of what you were doing when the error appeared
+            **Problem**: Internal technical error  
+            **Solution**: **Contact Matias** (mr00@expert.micro1.ai)
             
-            ## 📞 Need help?
+            ### Translation doesn't appear
+            **Problem**: Translation module is missing  
+            **Solution**: **Contact technical support** - This is a system problem, not something you can fix
             
-            ### For technical problems:
-            **Contact Matias**: mr00@expert.micro1.ai
+            ---
             
-            ### Information to provide when reporting problems:
-            - Your corporate email
-            - The video URL you were trying to process
-            - The exact error message (if any appeared)
-            - What you were doing when the problem occurred
-            
-            ## 🔒 Security information
+            ## 🔒 Important security information
             
             - **Only authorized users** can use this tool
             - **Only videos from the authorized server** can be processed
             - **Don't share your access** with unauthorized people
             - **Videos are processed temporarily** and are not saved permanently
+            
+            ---
+            
+            ## ✨ Typical workflow
+            
+            1. **Receive video** → Get the project video URL
+            2. **Open tool** → Enter my corporate email
+            3. **Process video** → Paste URL and select translation language
+            4. **Get results** → Copy transcription and/or translation
+            5. **Use the text** → Paste in my work document or deliverable
+            
+            ---
+            
+            **Ready to start? Just follow the steps and you'll have your transcription in minutes!** 🚀
             """)
     
     st.markdown("---")  # Separator
