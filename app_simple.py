@@ -87,25 +87,36 @@ st.markdown("""
     }
     
     .main-header p {
-        font-size: 1.1rem;
-        opacity: 0.95;
     }
     
     /* Result cards with dark theme */
     .result-card {
-        background: rgba(40, 44, 70, 0.95);
-        padding: 1.5rem;
-        border-radius: 15px;
-        border: 1px solid rgba(102, 126, 234, 0.5);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
-        margin-bottom: 1rem;
-        backdrop-filter: blur(10px);
+        background: rgba(40, 44, 70, 0.95) !important;
+        padding: 1.5rem !important;
+        border-radius: 15px !important;
+        border: 2px solid rgba(102, 126, 234, 0.6) !important;
+        margin-bottom: 1rem !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+        backdrop-filter: blur(10px) !important;
+        outline: 1px solid rgba(102, 126, 234, 0.4) !important;
     }
     
     .result-card h4 {
         color: #667eea;
         margin-bottom: 1rem;
         font-weight: 600;
+    }
+    
+    /* Horizontal dividers - force visibility in all versions */
+    hr, .stMarkdown hr, div[data-testid="stMarkdownContainer"] hr {
+        border: none !important;
+        height: 3px !important;
+        background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.8), transparent) !important;
+        margin: 2rem 0 !important;
+        border-radius: 2px !important;
+        opacity: 1 !important;
+        display: block !important;
+        width: 100% !important;
     }
     
     /* Confidence indicators */
