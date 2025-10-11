@@ -142,6 +142,52 @@ st.markdown("""
         box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
     }
     
+    /* Selectbox dropdown styling */
+    .stSelectbox > div > div {
+        background-color: rgba(40, 44, 70, 0.9) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(102, 126, 234, 0.5) !important;
+        border-radius: 10px;
+    }
+    
+    .stSelectbox > div > div > div {
+        background-color: rgba(40, 44, 70, 0.9) !important;
+        color: #ffffff !important;
+    }
+    
+    /* Dropdown options */
+    .stSelectbox [data-baseweb="select"] {
+        background-color: rgba(40, 44, 70, 0.9) !important;
+    }
+    
+    .stSelectbox [data-baseweb="select"] > div {
+        background-color: rgba(40, 44, 70, 0.9) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(102, 126, 234, 0.5) !important;
+    }
+    
+    /* Dropdown menu */
+    .stSelectbox [role="listbox"] {
+        background-color: rgba(40, 44, 70, 0.95) !important;
+        border: 1px solid rgba(102, 126, 234, 0.5) !important;
+        border-radius: 10px !important;
+    }
+    
+    .stSelectbox [role="option"] {
+        background-color: rgba(40, 44, 70, 0.95) !important;
+        color: #ffffff !important;
+    }
+    
+    .stSelectbox [role="option"]:hover {
+        background-color: rgba(102, 126, 234, 0.3) !important;
+        color: #ffffff !important;
+    }
+    
+    .stSelectbox [aria-selected="true"] {
+        background-color: rgba(102, 126, 234, 0.5) !important;
+        color: #ffffff !important;
+    }
+    
     /* Buttons styling */
     .stButton > button {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -473,20 +519,7 @@ def get_user_name(email):
 
 def show_welcome_message():
     """Show welcome message"""
-    st.markdown("""
-    <div style="
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        padding: 2rem;
-        border-radius: 15px;
-        text-align: center;
-        margin: 2rem 0;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-    ">
-        <h1 style="color: white; margin: 0; font-size: 2.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
-            🎉 Happy translate! 🚀
-        </h1>
-    </div>
-    """, unsafe_allow_html=True)
+    pass  # Removed welcome banner
 
 def download_video(url):
     """Download video from URL"""
@@ -1322,7 +1355,6 @@ def process_single_video(video_key):
     # Use Sentences method automatically for both modes
     if language_mode == "🎯 Single Language (standard)":
         timestamp_method = "📝 Sentences (recommended - natural breaks)"
-        st.info("📝 **Using sentence-based timestamps** for natural breaks and best readability.")
     else:
         # For 2-pass mode, use utterances by default
         timestamp_method = "🗣️ Utterances (speaker turns)"
@@ -2307,71 +2339,102 @@ def show_existing_results(video_key):
 def continue_video_processing(video_key):
     """Continue processing a video step by step"""
     
+    # Show processing message
+    st.info("🔄 Processing in progress...")
+    
     # Get stored data
     video_url = st.session_state.get(f'{video_key}_video_url')
     language_mode = st.session_state.get(f'{video_key}_language_mode')
     target_lang = st.session_state.get(f'{video_key}_target_lang')
     
-    # Process with spinner like in app_simple.py
-    with st.spinner("Processing..."):
-        # Download
-        progress = st.progress(0)
-        st.info("📅 Downloading video...")
-        progress.progress(25)
+    # Check if processing is already complete
+    if (st.session_state.get(f'transcript_aai_{video_key}') or 
+        st.session_state.get(f'transcript_dg_{video_key}')):
+        # Processing is done, clear flags and show results
+        st.session_state.global_processing = False
+        st.session_state.processing_video = None
+        st.rerun()
+        return
+    
+    # If we get here, we need to start processing
+    # This should only happen once when the process button is clicked
+    if not st.session_state.get(f'{video_key}_processing_started', False):
+        st.session_state[f'{video_key}_processing_started'] = True
         
-        temp_file = download_video(video_url)
-        if not temp_file:
-            st.session_state.global_processing = False
-            st.session_state.processing_video = None
-            return
-        
-        try:
-            # Transcribe
-            st.info("🎤 Double Check Mode: Transcribing with both AssemblyAI and Deepgram...")
-            progress.progress(40)
+        # Process with spinner like in app_simple.py
+        with st.spinner("Processing..."):
+            # Download
+            progress = st.progress(0)
+            st.info("📅 Downloading video...")
+            progress.progress(25)
             
-            # Create columns for parallel processing display
-            col_aai, col_dg = st.columns(2)
+            temp_file = download_video(video_url)
+            if not temp_file:
+                st.session_state.global_processing = False
+                st.session_state.processing_video = None
+                st.session_state[f'{video_key}_processing_started'] = False
+                return
             
-            with col_aai:
-                st.info("🟠 **AssemblyAI:** Processing...")
-            with col_dg:
-                st.info("🔵 **Deepgram:** Processing...")
-            
-            progress.progress(50)
-            
-            # Process transcriptions
-            transcript_aai = transcribe_video(temp_file, None, False, speakers_expected=None, speaker_options=None)
-            progress.progress(70)
-            
-            transcript_dg = transcribe_with_deepgram(temp_file, None, False)
-            progress.progress(90)
-            
-            # Store results
-            st.session_state[f'transcript_aai_{video_key}'] = transcript_aai
-            st.session_state[f'transcript_dg_{video_key}'] = transcript_dg
-            st.session_state[f'merged_utterances_{video_key}'] = None
-            st.session_state[f'is_merged_transcript_{video_key}'] = False
-            
-            progress.progress(100)
-            st.success("✅ Completed!")
-            
-            # Complete processing
-            st.session_state.global_processing = False
-            st.session_state.processing_video = None
-            
-            # Auto-refresh to show results
-            st.rerun()
-            
-        except Exception as e:
-            st.error("Talk to maty :)")
-            st.session_state.global_processing = False
-            st.session_state.processing_video = None
-        finally:
-            # Clean up temp file
-            import os
-            if os.path.exists(temp_file):
-                os.unlink(temp_file)
+            try:
+                # Transcribe
+                st.info("🎤 Double Check Mode: Transcribing with both AssemblyAI and Deepgram...")
+                progress.progress(40)
+                
+                # Create columns for parallel processing display
+                col_aai, col_dg = st.columns(2)
+                
+                with col_aai:
+                    st.info("🟠 **AssemblyAI:** Processing...")
+                with col_dg:
+                    st.info("🔵 **Deepgram:** Processing...")
+                
+                progress.progress(50)
+                
+                # Process transcriptions
+                transcript_aai = transcribe_video(temp_file, None, False, speakers_expected=None, speaker_options=None)
+                if not transcript_aai:
+                    st.error("❌ AssemblyAI transcription failed")
+                    st.session_state.global_processing = False
+                    st.session_state.processing_video = None
+                    st.session_state[f'{video_key}_processing_started'] = False
+                    return
+                    
+                progress.progress(70)
+                
+                transcript_dg = transcribe_with_deepgram(temp_file, None, False)
+                if not transcript_dg:
+                    st.warning("⚠️ Deepgram transcription failed, continuing with AssemblyAI only")
+                    
+                progress.progress(90)
+                
+                # Store results
+                st.session_state[f'transcript_aai_{video_key}'] = transcript_aai
+                st.session_state[f'transcript_dg_{video_key}'] = transcript_dg
+                st.session_state[f'merged_utterances_{video_key}'] = None
+                st.session_state[f'is_merged_transcript_{video_key}'] = False
+                
+                progress.progress(100)
+                st.success("✅ Completed!")
+                
+                # Complete processing
+                st.session_state.global_processing = False
+                st.session_state.processing_video = None
+                st.session_state[f'{video_key}_processing_started'] = False
+                
+                # Auto-refresh to show results
+                st.rerun()
+                
+            except Exception as e:
+                st.error(f"❌ Processing failed: {str(e)}")
+                st.session_state.global_processing = False
+                st.session_state.processing_video = None
+                st.session_state[f'{video_key}_processing_started'] = False
+                st.rerun()
+            finally:
+                # Clean up temp file
+                import os
+                if 'temp_file' in locals() and temp_file and os.path.exists(temp_file):
+                    os.unlink(temp_file)
 
 if __name__ == "__main__":
     main()
