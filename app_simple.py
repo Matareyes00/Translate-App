@@ -153,12 +153,16 @@ st.markdown("""
         box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
     }
     
-    /* Selectbox dropdown styling */
+    /* Selectbox dropdown styling - more aggressive for web */
+    .stSelectbox, .stSelectbox * {
+        color: #ffffff !important;
+    }
+    
     .stSelectbox > div > div {
         background-color: rgba(40, 44, 70, 0.9) !important;
         color: #ffffff !important;
         border: 1px solid rgba(102, 126, 234, 0.5) !important;
-        border-radius: 10px;
+        border-radius: 10px !important;
     }
     
     .stSelectbox > div > div > div {
@@ -166,9 +170,11 @@ st.markdown("""
         color: #ffffff !important;
     }
     
-    /* Dropdown options */
-    .stSelectbox [data-baseweb="select"] {
+    /* More specific dropdown targeting */
+    .stSelectbox [data-baseweb="select"], 
+    .stSelectbox [data-baseweb="select"] * {
         background-color: rgba(40, 44, 70, 0.9) !important;
+        color: #ffffff !important;
     }
     
     .stSelectbox [data-baseweb="select"] > div {
@@ -177,9 +183,11 @@ st.markdown("""
         border: 1px solid rgba(102, 126, 234, 0.5) !important;
     }
     
-    /* Dropdown menu */
-    .stSelectbox [role="listbox"] {
+    /* Dropdown menu and options */
+    .stSelectbox [role="listbox"], 
+    .stSelectbox [role="listbox"] * {
         background-color: rgba(40, 44, 70, 0.95) !important;
+        color: #ffffff !important;
         border: 1px solid rgba(102, 126, 234, 0.5) !important;
         border-radius: 10px !important;
     }
@@ -187,6 +195,7 @@ st.markdown("""
     .stSelectbox [role="option"] {
         background-color: rgba(40, 44, 70, 0.95) !important;
         color: #ffffff !important;
+        padding: 8px 12px !important;
     }
     
     .stSelectbox [role="option"]:hover {
@@ -197,6 +206,17 @@ st.markdown("""
     .stSelectbox [aria-selected="true"] {
         background-color: rgba(102, 126, 234, 0.5) !important;
         color: #ffffff !important;
+    }
+    
+    /* Force text color in all selectbox elements */
+    .stSelectbox div, .stSelectbox span, .stSelectbox p {
+        color: #ffffff !important;
+    }
+    
+    /* Target specific Streamlit Cloud selectors */
+    div[data-testid="stSelectbox"] div {
+        color: #ffffff !important;
+        background-color: rgba(40, 44, 70, 0.9) !important;
     }
     
     /* Buttons styling */
