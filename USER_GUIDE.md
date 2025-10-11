@@ -8,17 +8,19 @@
 
 The **Leans Translate Tool** converts video audio to text and translates it automatically. It's perfect for:
 - Transcribing project videos
-- Translating content between English and Spanish
+- Translating content between multiple languages
 - Getting clean text that you can copy and use
+- Processing **two videos simultaneously** with dual tabs
 
 ---
 
 ## 🚀 How to use the tool (Step by step)
 
-### Step 1: Access the tool
-1. **Enter with your corporate email** in the field that appears. (It is mandatory to do it this way)
-2. **Press Enter** or click outside the field
-3. You'll see a welcome message: **"Hello [your name], happy tasking!""
+### Step 1: Choose your video tab
+- **📹 Video 1** - Process your first video here
+- **📹 Video 2** - Process your second video here
+- You can work on **two videos at the same time**!
+- Use **🔄 Process New Videos** button (top right) to clear both tabs and start fresh
 
 ### Step 2: Upload your video
 1. **Copy the video URL** you need to transcribe
@@ -31,32 +33,38 @@ The **Leans Translate Tool** converts video audio to text and translates it auto
 2. **Paste the URL** in the "Video URL" field
 
 ### Step 3: Choose translation language
-1. **Select the language** you want to translate to:
-   - 🇺🇸 **English**
-   - 🇪🇸 **Spanish**
-2. The video language will be detected automatically, you don't need to touch anything else in this part.
+**Select the language** you want to translate to:
+- 🇺🇸 **English**
+- 🇪🇸 **Spanish**
+- And many other languages available in the dropdown
+
+The video language will be **detected automatically** - you don't need to touch anything else in this part.
 
 ### Step 4: Process the video
 1. **Click "🚀 Process Video"**
 2. **Wait** while the tool:
-   - Downloads the video
-   - Transcribes the audio
-   - Translates the text
+   - 📅 Downloads the video
+   - 🎤 Transcribes with both AssemblyAI and Deepgram
+   - 🔄 Translates the text
 3. This process can take **1-2 minutes** depending on the video.
+4. **You can switch tabs** during processing - the work continues in the background!
 
 ### Step 5: Get the results
-1. **You'll see two columns:**
-   - **Left**: Original transcription (video language)
-   - **Right**: Translation (language you chose)
-2. **To copy the text:**
-   - Click "📋 Copy Original" for the original text
-   - Click "📋 Copy Translation" for the translation
+You'll see **Double Check Results** with:
+- **🟠 AssemblyAI Transcription** - First transcription service
+- **🔵 Deepgram Transcription** - Second transcription service  
+- **📊 Language Detection Comparison** - Shows which language was detected
+- **🔄 Translations** - Both transcriptions translated to your chosen language
+
+**To copy the text:**
+- Use the **📋 Copy Options** in each section
+- Choose **with timestamps** or **text only** (without timestamps)
 
 ---
 
-### 🌍 Languages that work best
+## 🌍 Languages that work best
 - **English** (all variants)
-- **Spanish**
+- **Spanish** 
 - **French, German, Italian**
 - **Japanese, Chinese, Korean**
 - **And many other languages**
@@ -65,46 +73,31 @@ The **Leans Translate Tool** converts video audio to text and translates it auto
 
 ## ❌ Common problems and solutions
 
-### "Access Denied"
-**Problem**: Your email is not authorized
-**Solution**: 
-- Contact your HDM if you need access
-
-### "Incorrect URL"
-**Problem**: The video URL is not valid
-**Solution**:
-- Make sure the URL starts with `https://featherstorageprod-dveschgjgvehgbh3.z01.azurefd.net/assets`
-- Ask your HDM for the correct URL
-
 ### "Talk to maty :)"
-**Problem**: Internal technical error
-**Solution**:
-- **Contact Matias** (mr00@expert.micro1.ai)
+**Problem**: Internal technical error  
+**Solution**: Contact Matias (mr00@expert.micro1.ai)
 
 ### Translation doesn't appear
-**Problem**: Translation module is missing
-**Solution**:
-- **Contact technical support**
-- This is a system problem, not something you can fix
+**Problem**: Translation module is missing  
+**Solution**: Contact technical support - This is a system problem, not something you can fix
 
----
+### Video processing stuck
+**Problem**: Processing seems frozen  
+**Solution**: Use **🔄 Process New Videos** button to reset and try again
 
-## 🔒 Important security information
-
-- **Only authorized users** can use this tool
-- **Only videos from the authorized server** can be processed
-- **Don't share your access** with unauthorized people
-- **Videos are processed temporarily** and are not saved permanently
+### Can't process second video
+**Problem**: Button is disabled  
+**Solution**: Wait until the first video finishes processing (only one video can process at a time)
 
 ---
 
 ## ✨ Typical workflow
 
 1. **Receive video** → Get the project video URL
-2. **Open tool** → Enter my corporate email
-3. **Process video** → Paste URL and select translation language
-4. **Get results** → Copy transcription and/or translation
-5. **Use the text** → Paste in my work document or deliverable
+2. **Process video** → Paste URL and select translation language  
+3. **Get results** → Copy transcription and/or translation
+4. **Use the text** → Paste in my work document or deliverable
+5. **Process another video** → Switch to Video 2 tab or use 🔄 Process New Videos
 
 ---
 
